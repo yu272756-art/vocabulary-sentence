@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語學習工具箱｜Mandarin Learning Toolkit</title>
+<style>
+:root{--ink:#243044;--muted:#68758a;--line:#e6eaf0;--paper:#fff;--bg:#f5f7fb;--blue:#315fce;--blue2:#eaf0ff;--mint:#e8f5ef;--peach:#fff1e8;--lav:#f1edff;--shadow:0 12px 34px rgba(36,48,68,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+header{background:linear-gradient(120deg,#203d70,#416ac2);color:white;padding:34px 22px 28px}
+.hero{max-width:1160px;margin:auto}.eyebrow{font-size:12px;letter-spacing:2px;opacity:.8}.hero h1{font-size:clamp(27px,4vw,40px);margin:7px 0 5px}.hero p{margin:0;color:#e2eaff;max-width:650px}
+.shell{max-width:1160px;margin:24px auto;padding:0 18px 60px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px}
+nav{background:white;border:1px solid var(--line);border-radius:18px;padding:13px;height:max-content;position:sticky;top:16px;box-shadow:var(--shadow)}
+nav .navtitle{font-size:12px;color:var(--muted);padding:8px 10px 10px;font-weight:700;letter-spacing:1px}
+.navbtn{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:11px;color:#4c5a70;font:inherit;cursor:pointer;display:flex;gap:10px;align-items:center;margin:2px 0}
+.navbtn:hover{background:#f5f7fc}.navbtn.active{background:var(--blue2);color:var(--blue);font-weight:700}
+.num{width:25px;height:25px;border-radius:8px;background:#f0f2f7;display:grid;place-items:center;font-size:12px;font-weight:700}.active .num{background:#d7e2ff;color:var(--blue)}
+main{min-width:0}.panel{display:none;background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow)}.panel.active{display:block}
+.panelhead{display:flex;align-items:flex-start;gap:13px;margin-bottom:22px}.symbol{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;flex-shrink:0}.s1{background:var(--blue2)}.s2{background:var(--mint)}.s3{background:var(--peach)}.s4{background:var(--lav)}.s5{background:#fff5d9}
+h2{font-size:22px;margin:0 0 3px}.sub{color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{margin-bottom:15px}.field.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#46536a}
+input,select,textarea{width:100%;border:1px solid #dce2eb;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:white;outline:none}input:focus,select:focus,textarea:focus{border-color:#7d9bea;box-shadow:0 0 0 3px #eaf0ff}textarea{min-height:88px;resize:vertical}
+.hint{font-size:12px;color:#8791a2;margin-top:5px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:6px 0 18px}.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.primary:hover{background:#244eaf}.secondary{background:#eef1f6;color:#44516a}.output{margin-top:14px;background:#f8faff;border:1px solid #dce5fb;border-radius:13px;padding:16px}.outputhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.outputhead strong{font-size:14px}.output textarea{background:white;min-height:210px;font-size:13px;line-height:1.7}
+.resourcegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.resource{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fff}.resource h3{font-size:15px;margin:0 0 5px}.resource p{font-size:13px;color:var(--muted);margin:0 0 12px}.resource a{color:var(--blue);font-size:13px;font-weight:700;text-decoration:none}.resource a:hover{text-decoration:underline}.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;background:#f0f3f8;color:#657188;margin-bottom:8px}
+.note{padding:13px 15px;background:#f7f9fc;border-left:3px solid #91a9e8;border-radius:8px;color:#58667c;font-size:13px;margin:16px 0}
+footer{text-align:center;color:#98a1b0;font-size:12px;padding:0 16px 25px}
+@media(max-width:800px){.shell{grid-template-columns:1fr}.navtitle{display:none}nav{position:static;display:flex;overflow:auto;gap:5px;padding:8px}.navbtn{min-width:max-content;width:auto;font-size:12px;padding:8px}.num{width:22px;height:22px}.resourcegrid{grid-template-columns:1fr}}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:17px}.hero{padding:0 4px}}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="eyebrow">MANDARIN LEARNING TOOLKIT</div><h1>華語學習工具箱</h1><p>從教材設計、詞彙與語法教學，到互動任務設計，讓華語學習更有系統、更有趣。</p></div></header>
+<div class="shell">
+<nav aria-label="工具導覽">
+<div class="navtitle">教學工具 MENU</div>
+<button class="navbtn active" data-tab="vocab"><span class="num">01</span>生詞簡報提示詞</button>
+<button class="navbtn" data-tab="grammar"><span class="num">02</span>語法簡報提示詞</button>
+<button class="navbtn" data-tab="visual"><span class="num">03</span>生詞圖片／影片提示詞</button>
+<button class="navbtn" data-tab="database"><span class="num">04</span>教材比對資料庫</button>
+<button class="navbtn" data-tab="gap"><span class="num">05</span>資訊差工作單</button>
+</nav>
+<main>
+<section class="panel active" id="vocab">
+<div class="panelhead"><div class="symbol s1">▤</div><div><h2>生詞簡報製作提示詞產生器</h2><div class="sub">輸入教學條件，產生可交給 AI 簡報工具使用的完整提示詞。</div></div></div>
+<div class="grid2">
+<div class="field"><label>目標生詞 *</label><input id="v_words" placeholder="例如：微笑、緊張、旅行"></div>
+<div class="field"><label>學生程度</label><select id="v_level"><option>初級（入門）</option><option>初級（基礎）</option><option>中級</option><option>中高級</option><option>高級</option></select></div>
+<div class="field"><label>學生母語／背景（選填）</label><input id="v_native" placeholder="例如：英文母語者／多語背景"></div>
+<div class="field"><label>簡報頁數</label><select id="v_pages"><option>約 5–7 頁</option><option>約 8–10 頁</option><option>約 10–12 頁</option></select></div>
+<div class="field full"><label>已學過的詞彙（複習用）</label><textarea id="v_known" placeholder="例如：開心、喜歡、朋友、今天"></textarea></div>
+<div class="field full"><label>教學需求／補充說明</label><textarea id="v_extra" placeholder="例如：例句要短、生活化；每個生詞提供詞性、拼音、意思及兩個例句。"></textarea></div>
+</div>
+<div class="actions"><button class="btn primary" onclick="makeVocab()">產生提示詞</button><button class="btn secondary" onclick="clearFields('vocab')">清空</button></div>
+<div class="output" id="v_out" hidden><div class="outputhead"><strong>生成的簡報提示詞</strong><button class="btn secondary" onclick="copyOutput('v_result')">複製內容</button></div><textarea id="v_result" readonly></textarea></div>
+</section>
+
+<section class="panel" id="grammar">
+<div class="panelhead"><div class="symbol s2">文</div><div><h2>語法點簡報製作提示詞產生器</h2><div class="sub">協助規劃語法說明、例句、引導練習與溝通任務。</div></div></div>
+<div class="grid2">
+<div class="field"><label>目標語法點 *</label><input id="g_point" placeholder="例如：一邊……一邊……"></div>
+<div class="field"><label>學生程度</label><select id="g_level"><option>初級</option><option>中級</option><option>中高級</option><option>高級</option></select></div>
+<div class="field"><label>預計教學時間</label><select id="g_time"><option>15 分鐘</option><option>20 分鐘</option><option>30 分鐘</option><option>50 分鐘</option></select></div>
+<div class="field"><label>簡報風格</label><select id="g_style"><option>清楚簡潔、圖像輔助</option><option>生活情境、活潑互動</option><option>正式、有系統的課堂講解</option></select></div>
+<div class="field full"><label>學生已學過的語法／詞彙</label><textarea id="g_known" placeholder="輸入可以用來複習或造句的內容"></textarea></div>
+<div class="field full"><label>教學重點與限制</label><textarea id="g_extra" placeholder="例如：說明句型結構、語意和使用情境；例句自然，不要使用超出程度的生詞。"></textarea></div>
+</div>
+<div class="actions"><button class="btn primary" onclick="makeGrammar()">產生提示詞</button><button class="btn secondary" onclick="clearFields('grammar')">清空</button></div>
+<div class="output" id="g_out" hidden><div class="outputhead"><strong>生成的簡報提示詞</strong><button class="btn secondary" onclick="copyOutput('g_result')">複製內容</button></div><textarea id="g_result" readonly></textarea></div>
+</section>
+
+<section class="panel" id="visual">
+<div class="panelhead"><div class="symbol s3">▧</div><div><h2>生詞示意表徵圖／影片產生器</h2><div class="sub">把抽象或具體詞彙轉成容易理解的視覺情境提示詞。</div></div></div>
+<div class="grid2">
+<div class="field"><label>目標生詞 *</label><input id="i_word" placeholder="例如：借、難過、超市"></div>
+<div class="field"><label>學生程度</label><select id="i_level"><option>初級</option><option>中級</option><option>中高級</option></select></div>
+<div class="field"><label>視覺素材類型</label><select id="i_type"><option>教學示意圖片</option><option>短影片（約 5–10 秒）</option><option>圖片與短影片各一份</option></select></div>
+<div class="field"><label>視覺風格</label><select id="i_style"><option>簡潔扁平插畫</option><option>溫暖生活感插畫</option><option>寫實生活情境</option><option>簡單漫畫分鏡</option><option>教科書風格示意圖</option></select></div>
+<div class="field full"><label>情境／人物設定（選填）</label><textarea id="i_scene" placeholder="例如：在便利商店、兩位學生、台灣日常生活"></textarea></div>
+<div class="field full"><label>需要避免的內容</label><input id="i_avoid" placeholder="例如：不要出現文字、不要有複雜背景、避免文化刻板印象"></div>
+</div>
+<div class="actions"><button class="btn primary" onclick="makeVisual()">產生視覺提示詞</button><button class="btn secondary" onclick="clearFields('visual')">清空</button></div>
+<div class="output" id="i_out" hidden><div class="outputhead"><strong>生成的圖片／影片提示詞</strong><button class="btn secondary" onclick="copyOutput('i_result')">複製內容</button></div><textarea id="i_result" readonly></textarea></div>
+<div class="note">此工具會產生可貼到圖片或影片生成平台的提示詞；實際圖片／影片需在支援的生成工具中製作。</div>
+</section>
+
+<section class="panel" id="database">
+<div class="panelhead"><div class="symbol s4">⌕</div><div><h2>教材比對資料庫</h2><div class="sub">連結國教院與官方華語資源，協助確認詞彙、漢字及語法點的分級。</div></div></div>
+<div class="note">建議備課流程：先查詞語或語法點級別，再檢視例句是否符合學生程度，最後回到教材確認教學順序。分級結果是教材設計的參考，不代表所有學生的實際能力。</div>
+<div class="resourcegrid">
+<div class="resource"><span class="tag">國教院｜整合入口</span><h3>華語文語料庫與能力基準</h3><p>整合 TBCL、詞語／語法分級、教材編輯及語料庫相關工具。</p><a href="https://coct.naer.edu.tw/" target="_blank" rel="noopener">開啟國教院語料庫 ↗</a></div>
+<div class="resource"><span class="tag">詞彙分級</span><h3>詞語分級標準檢索系統</h3><p>查詢詞語的等別、級別、語言情境及字頻等資訊。</p><a href="https://coct.naer.edu.tw/word.jsp" target="_blank" rel="noopener">查詢詞語級別 ↗</a></div>
+<div class="resource"><span class="tag">語法分級</span><h3>語法點分級標準檢索系統</h3><p>查詢語法點的級別與參考例句。</p><a href="https://coct.naer.edu.tw/grammar.jsp" target="_blank" rel="noopener">查詢語法級別 ↗</a></div>
+<div class="resource"><span class="tag">漢字分級</span><h3>漢字分級標準檢索系統</h3><p>查詢漢字等別、級別與書面／口語字頻。</p><a href="https://coct.naer.edu.tw/hanzi.jsp" target="_blank" rel="noopener">查詢漢字級別 ↗</a></div>
+<div class="resource"><span class="tag">教材編輯</span><h3>教材編輯輔助系統</h3><p>輸入句子或文章，輔助檢視詞語分級與詞彙分布。</p><a href="https://coct.naer.edu.tw/edit.jsp" target="_blank" rel="noopener">開啟教材編輯輔助 ↗</a></div>
+<div class="resource"><span class="tag">官方教學資源</span><h3>臺灣華語教育資源中心</h3><p>查找華語教材、教學資源及教師增能資訊。</p><a href="https://lmit.edu.tw/" target="_blank" rel="noopener">開啟資源中心 ↗</a></div>
+<div class="resource"><span class="tag">能力測驗</span><h3>華語文能力測驗 TOCFL</h3><p>了解華語能力測驗資訊與學習資源。</p><a href="https://tocfl.edu.tw/tocfl/" target="_blank" rel="noopener">開啟 TOCFL ↗</a></div>
+<div class="resource"><span class="tag">教育部辭典</span><h3>國語辭典簡編本</h3><p>查詢詞義、讀音、部首及例句等資訊。</p><a href="https://dict.concised.moe.edu.tw/" target="_blank" rel="noopener">查詢教育部辭典 ↗</a></div>
+</div>
+<div class="note">官方系統可能更新介面或網址；若單一查詢頁無法開啟，可先進入國教院整合入口尋找對應工具。</div>
+</section>
+
+<section class="panel" id="gap">
+<div class="panelhead"><div class="symbol s5">⇄</div><div><h2>Information Gap（資訊差）工作單產生器</h2><div class="sub">設計 A、B 學習者各自持有不同資訊，透過提問與回答完成任務。</div></div></div>
+<div class="grid2">
+<div class="field"><label>活動主題 *</label><input id="w_topic" placeholder="例如：週末計畫、找房子、課程時間表"></div>
+<div class="field"><label>學生程度</label><select id="w_level"><option>初級</option><option>中級</option><option>中高級</option></select></div>
+<div class="field"><label>活動時間</label><select id="w_time"><option>10 分鐘</option><option>15 分鐘</option><option>20 分鐘</option><option>30 分鐘</option></select></div>
+<div class="field"><label>活動形式</label><select id="w_format"><option>兩人一組：A／B 配對</option><option>兩人一組：問答訪談</option><option>小組合作：拼湊資訊</option><option>任務解決：找出共同答案</option></select></div>
+<div class="field full"><label>目標詞彙</label><textarea id="w_words" placeholder="例如：星期一、早上、下午、上課、圖書館"></textarea></div>
+<div class="field full"><label>目標語法／句型</label><textarea id="w_grammar" placeholder="例如：你什麼時候有空？／我星期六下午有空。"></textarea></div>
+<div class="field full"><label>任務要求與情境</label><textarea id="w_extra" placeholder="例如：A 有部分課表，B 有另一部分課表；兩人必須互相詢問，找出都能參加活動的時間。"></textarea></div>
+</div>
+<div class="actions"><button class="btn primary" onclick="makeGap()">產生工作單</button><button class="btn secondary" onclick="clearFields('gap')">清空</button></div>
+<div class="output" id="w_out" hidden><div class="outputhead"><strong>Information Gap 工作單提示詞</strong><button class="btn secondary" onclick="copyOutput('w_result')">複製內容</button></div><textarea id="w_result" readonly></textarea></div>
+</section>
+</main>
+</div>
+<footer>華語學習工具箱 · 教學設計輔助工具　|　請依實際學生程度檢查 AI 生成內容</footer>
+<script>
+const $=id=>document.getElementById(id);
+function val(id){return $(id).value.trim()||"未指定"}
+function show(out,result,text){$(result).value=text;$(out).hidden=false;$(out).scrollIntoView({behavior:"smooth",block:"nearest"})}
+function makeVocab(){
+if(!val("v_words")||val("v_words")==="未指定"){alert("請先輸入目標生詞");return}
+show("v_out","v_result",`你是一位專業的華語文教師與教材設計者。請製作一份適合${val("v_level")}學生的生詞教學簡報。
+【目標生詞】${val("v_words")}
+【學生母語／背景】${val("v_native")}
+【學生已學詞彙】${val("v_known")}
+【簡報頁數】${val("v_pages")}
+【其他需求】${val("v_extra")}
+
+請依照以下原則設計：
+1. 每個生詞提供繁體中文、漢語拼音、詞性、簡明易懂的中文解釋。
+2. 例句自然、生活化，符合學生程度；避免用更難的生詞解釋目標詞。
+3. 搭配圖片或情境引導理解，避免只用翻譯解釋。
+4. 安排呈現、理解確認、控制練習及生活應用。
+5. 可適度複習學生已學詞彙，並標示教師提問與預期學生回答。
+6. 每頁資訊適量、版面清楚，附上每頁標題與完整內容。
+請以「投影片 1、投影片 2……」逐頁輸出，並提供適合的視覺設計建議。`);
+}
+function makeGrammar(){
+if(val("g_point")==="未指定"){alert("請先輸入目標語法點");return}
+show("g_out","g_result",`你是一位具備第二語言教學專業的華語教師。請設計一份語法教學簡報。
+【目標語法點】${val("g_point")}
+【學生程度】${val("g_level")}
+【教學時間】${val("g_time")}
+【簡報風格】${val("g_style")}
+【已學內容】${val("g_known")}
+【教學補充】${val("g_extra")}
+
+請依序安排：
+1. 情境導入：用生活情境引出語法，不先給複雜定義。
+2. 語意與功能：說明此語法表達的意思、使用時機。
+3. 句型結構：用清楚的格式呈現，標示可替換部分。
+4. 例句：提供由簡單到稍有變化的自然例句，符合學生程度。
+5. 易混淆處：說明常見錯誤，提供正確與不自然用法的對照。
+6. 引導練習：安排選擇、填空、句子重組或替換練習，附答案。
+7. 溝通應用：設計學生能實際開口使用的任務。
+請逐頁輸出投影片標題、畫面文字、教師講解提示及互動問題。避免超出學生程度的詞彙。`);
+}
+function makeVisual(){
+if(val("i_word")==="未指定"){alert("請先輸入目標生詞");return}
+show("i_out","i_result",`請為華語${val("i_level")}學習者製作生詞「${val("i_word")}」的教學視覺素材提示詞。
+【素材類型】${val("i_type")}
+【視覺風格】${val("i_style")}
+【情境設定】${val("i_scene")}
+【避免事項】${val("i_avoid")}
+
+設計原則：
+1. 畫面要能直接呈現「${val("i_word")}」的核心意思，情境明確、容易辨認。
+2. 使用單一、清楚的主要動作或情境，避免不必要的背景干擾。
+3. 角色與場景自然、多元，不使用刻板印象。
+4. 若是影片，設計清楚的起始畫面、動作變化與結尾，控制在指定秒數內。
+5. 除非特別要求，圖片中不要出現中文字、拼音、浮水印或標誌。
+請分別輸出：A. 可直接使用的完整生成提示詞；B. 畫面內容說明；C. 這張圖／影片如何幫助學生理解詞義。`);
+}
+function makeGap(){
+if(val("w_topic")==="未指定"){alert("請先輸入活動主題");return}
+show("w_out","w_result",`你是一位專業的華語教師，請設計一份可直接列印使用的 Information Gap（資訊差）口語活動工作單。
+【主題】${val("w_topic")}
+【程度】${val("w_level")}
+【活動時間】${val("w_time")}
+【活動形式】${val("w_format")}
+【目標詞彙】${val("w_words")}
+【目標語法／句型】${val("w_grammar")}
+【情境與任務】${val("w_extra")}
+
+請製作完整的 A、B 兩份工作單，並遵守：
+1. A 與 B 必須各自持有不同但互補的資訊，不能直接看到對方的答案。
+2. 學生必須透過華語提問、回答、確認，才能完成共同任務。
+3. 提供清楚的活動情境、任務目標、操作步驟與完成條件。
+4. 提供可直接使用的提問句型與回答句型，符合指定程度。
+5. 工作單留有記錄答案的空格或表格。
+6. 另附教師版答案、活動流程、觀察重點及可能遇到的困難。
+7. 確保資訊差是真實存在的，不要讓 A、B 工作單內容完全相同。
+請以「學生 A 工作單」「學生 B 工作單」「教師指引與答案」分區輸出，版面適合列印。`);
+}
+async function copyOutput(id){const t=$(id);try{await navigator.clipboard.writeText(t.value);alert("已複製提示詞！")}catch(e){t.select();document.execCommand("copy");alert("已複製提示詞！")}}
+function clearFields(section){const p=$(section);p.querySelectorAll("input,textarea").forEach(x=>x.value="");p.querySelectorAll("select").forEach(x=>x.selectedIndex=0);const out=p.querySelector(".output");if(out)out.hidden=true}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}));
+</script>
+</body>
+</html>
